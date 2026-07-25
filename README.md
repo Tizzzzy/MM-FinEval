@@ -3,7 +3,9 @@
 This repository provides a foundational template for iterating over a structured multimodal dataset containing text transcripts, PDF slides, and audio files. It is designed to help you quickly load your data year-by-year, resolve the associated media file paths, and structure the data for your own custom processing pipelines
 
 ## Data Release
-Due to the Github file size limit, we only pushed json files. Each json file contain data for each year, and have structure like:
+Due to the Github file size limit, we only pushed json files. The audio data folder and pdf data folder are in [Google Drive](https://drive.google.com/drive/folders/17FJENL_OzcGXUipYDjU0RxW0rsc_yo2i?usp=sharing).
+
+Each json file is organized by year, and contain data like text transcript, labels, mp3/ppt ids. So you have to download both json files and folders in google drive to your local, and map the mp3/ppt ids with the actual mp3/ppt file in google drive. Json file have structure like:
 ``` json
 {
     "1633604": {
@@ -26,10 +28,9 @@ Due to the Github file size limit, we only pushed json files. Each json file con
     ...
 }
 ```
-The audio data folder and pdf data folder are in Google Drive.
 
 ## Usage Example
-Below is the boilerplate Python code. All Large Language Model (LLM) initialization, base64 encoding, and batching logic have been removed and replaced with placeholders so you can integrate your own tools seamlessly.
+Below is the template Python code to iterate every data in MM-FinEval. All Large Language Model (LLM) initialization, base64 encoding, and batching logic have been removed and replaced with placeholders so you can integrate your own tools seamlessly.
 
 ``` python
 import json
